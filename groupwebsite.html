@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  header { background: maroon; color: pink; text-align: center; padding: 15px; }
+  ul.topnav { list-style-type: none; margin: 0; padding: 0; overflow: hidden; background-color: maroon; }
+  ul.topnav li { float: left; }
+  ul.topnav li a { display: inline-block; color: pink; text-align: center; padding: 14px 16px; text-decoration: none; cursor: pointer; font-weight: bold; }
+  ul.topnav li a:hover { background-color: #5a0000; }
+  .container { flex: 1; display: flex; }
+  nav.sidebar { width: 200px; background: pink; padding: 20px; }
+  nav.sidebar ul { list-style: none; padding: 0; }
+  nav.sidebar li { margin-bottom: 12px; }
+  nav.sidebar a { text-decoration: none; color: maroon; font-weight: bold; cursor: pointer; }
+  main { flex: 1; padding: 25px; background: #fff5f5; }
+  main h2 { color: maroon; margin-bottom: 10px; }
+  main p { line-height: 1.6; }
+  footer { background-color: maroon; color: white; text-align: center; padding: 20px; }
+  body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; font-family: Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SDIHS</h1>
+  <h2>Santo Domingo Integrated High School</h2>
+  <p>Brgy. Santo Domingo, Santa Rosa City, Laguna</p>
+</header>
+
+<ul class="topnav">
+  <li><a onclick="loadContent('Home')">Home</a></li>
+  <li><a onclick="loadContent('GUID')">GUID</a></li>
+  <li><a onclick="loadContent('Content')">Content</a></li>
+  <li><a onclick="loadContent('Information')">Information</a></li>
+  <li><a onclick="loadContent('Activities')">Activities</a></li>
+  <li><a onclick="loadContent('Assessments')">Assessments</a></li>
+  <li><a onclick="loadContent('About')">About</a></li>
+</ul>
+
+<div class="container">
+  <nav class="sidebar">
+    <ul>
+      <li><a onclick="loadContent('Content Standard')">Content Standard</a></li>
+      <li><a onclick="loadContent('Learning Competencies')">Learning Competencies</a></li>
+      <li><a onclick="loadContent('References')">References</a></li>
+      <li><a onclick="loadContent('Performance Standard')">Performance Standard</a></li>
+    </ul>
+  </nav>
+
+  <main id="content">
+    <h2>Welcome to SDIHS!</h2>
+    <p>Click mo yung nasa Top Bar sa taas para makita ang laman.</p>
+  </main>
+</div>
+
+<footer><p>&copy; Pulag-10</p></footer>
+
+<script>
+function loadContent(section) {
+  const content = document.getElementById('content');
+  if (section === 'Home') {
+    content.innerHTML = `<h2>Home</h2><p>Welcome to Santo Domingo Integrated High School Website! This website is about Computer Software for TLE. Dito mo matututunan ang System Software, ang uri at function nito.</p>`;
+  } else if (section === 'GUID') {
+    content.innerHTML = `<h2>GUID</h2><p>Ang GUID namin ay tungkol sa Visual Arts at sa aming grupo. Ang design ng website namin ay maroon at pink, na siyang kulay ng SDIHS. Ginawa ito ng Pulag-10 para sa aming TLE Project.</p><p><b>Group:</b> Pulag-10</p>`;
+  } else if (section === 'Content') {
+    content.innerHTML = `<h2>Content</h2><p><b>Content Standard:</b> Computer software refers to the set of programs, instructions, and data that tell the computer what to do.</p><p><b>Learning Competencies:</b> Discuss system software, its types, and functions.</p><p><b>System Software:</b> Ito ang software na nagpapagana ng computer. May 4 na uri: Operating System, Device Drivers, Firmware, at Utility Software.</p>`;
+  } else if (section === 'Information') {
+    content.innerHTML = `<h2>Information</h2><p><b>What is Software?</b> Ang software ay ang mga programa na nag-uutos sa hardware kung ano ang gagawin.</p><p><b>Halimbawa:</b> Windows, MS Word, Chrome, Antivirus.</p><p><b>References:</b> MATATAG Curriculum EPP/TLE, August 2023, Page 101.</p>`;
+  } else if (section === 'Activities') {
+    content.innerHTML = `<h2>Activities</h2><p><b>Activity 1:</b> Identify kung System Software o Application Software ang mga sumusunod: Windows, MS Word, Antivirus, Chrome, BIOS.</p><p><b>Activity 2:</b> I-match ang uri sa function: OS - Boss, Driver - Translator, Firmware - Starter, Utility - Cleaner.</p>`;
+  } else if (section === 'Assessments') {
+    content.innerHTML = `<h2>Assessments</h2><p><b>Quiz:</b><br>1. Ano ang System Software?<br>2. Magbigay ng 2 halimbawa ng Operating System.<br>3. Ano ang function ng Device Driver?<br>4. Ano ang function ng Firmware?<br>5. Ano ang function ng Utility Software?</p></p>`;
+  } else if (section === 'Content Standard') {
+    content.innerHTML = `<h2>Content Standard</h2><p>Computer software refers to the set of programs, instructions, and data that tell the computer what to do. Without software, computer hardware is useless.</p>`;
+  } else if (section === 'Learning Competencies') {
+    content.innerHTML = `<h2>Learning Competencies</h2><p><b>What is System Software?</b><br><br><b>System Software</b> is the software that makes the computer work.<br><br>It is the first software that runs when you turn on your computer. Without it, your computer will not start, and you cannot use Word, Chrome, or games.<br><br><b>Simple meaning:</b> System Software = <i>Pangpagana ng computer</i><br><br><b>Its 4 Types and Functions:</b><br><br><b>1. Operating System (OS)</b><br><i>Example:</i> Windows, Android, macOS<br><i>Function:</i> It is the boss of the computer. It manages files, memory, and lets you open other apps.<br><br><b>2. Device Drivers</b><br><i>Example:</i> Printer driver, Mouse driver<br><i>Function:</i> It is the translator. It helps the computer recognize and talk to hardware like printer and mouse.<br><br><b>3. Firmware</b><br><i>Example:</i> BIOS in motherboard<br><i>Function:</i> It is the starter. It checks all parts first when you turn on the computer before Windows opens.<br><br><b>4. Utility Software</b><br><i>Example:</i> Antivirus, Disk Cleaner<br><i>Function:</i> It is the cleaner and protector. It removes viruses and makes the computer fast and safe.</p>`;
+  } else if (section === 'References') {
+    content.innerHTML = `<h2>References</h2><p>MATATAG Curriculum: EPP/TLE (Grades 4-10) - Computer Hardware and Software, August 2023, Page 101.</p>`;
+  } else if (section === 'Performance Standard') {
+    content.innerHTML = `<h2>Performance Standard</h2><p>The learners perform the procedures in assembling a computer with safety precaution.</p><p><b>Paano namin ito gagawin:</b></p><p>1. Magsuot ng anti-static wrist strap.<br>2. Ihanda ang tools at parts.<br>3. Ikabit ang CPU, RAM, at storage sa motherboard.<br>4. Ikonekta ang cables at power supply.<br>5. I-check lahat bago buksan.<br>6. I-test kung gumagana at nag-boot ang OS.</p><p><b>Safety:</b> Huwag mag-assemble habang nakasaksak. Huwag basain ang kamay.</p>`;
+  } else if (section === 'About') {
+    content.innerHTML = `<h2>About Us - Pulag 10</h2><p>Kami ang Group Pulag-10 mula sa SDIHS, Brgy. Santo Domingo, Santa Rosa City, Laguna.</p><ul><li><a href="https://www.facebook.com/share/1DUa95pSrf/">Adrian John Deang</a></li><li><a href="https://www.facebook.com/share/1FBAEXciyr/">Auriada Jillian</a></li><li><a href="https://www.facebook.com/share/1DfQ99EpKP/">Earl Richie S. Aranzado</a></li></ul>`;
+  }
+}
+</script>
+
+</body>
+</html>
